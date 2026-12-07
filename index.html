@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杏林典藏 · 中医古籍数字图书馆</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" title="返回古籍书架">
+        <div class="brand-seal">医藏</div>
+        <div>
+          <div class="brand-title">杏林典藏 · 中医古籍图书馆</div>
+          <div class="brand-sub" id="siteStats">正在载入古籍目录...</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="theme-group" role="group" aria-label="阅读主题">
+          <button class="theme-btn active" data-theme="paper">宣纸</button>
+          <button class="theme-btn" data-theme="sepia">羊皮</button>
+          <button class="theme-btn" data-theme="dark">墨夜</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Library View -->
+  <main id="libraryView" class="library-main">
+    <section class="hero-bar">
+      <div class="search-row">
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="搜索 701 部中医古籍：输入书名、作者或朝代（如：伤寒论、李时珍、本草、明）..."
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-btn hidden" title="清空">×</button>
+        </div>
+
+        <select id="dynastySelect" class="filter-select" aria-label="按朝代筛选">
+          <option value="ALL">全部朝代</option>
+        </select>
+
+        <select id="sortSelect" class="filter-select" aria-label="排序方式">
+          <option value="default">默认排序</option>
+          <option value="chars_desc">字数从多到少</option>
+          <option value="chapters_desc">篇目从多到少</option>
+          <option value="title_asc">按书名排序</option>
+        </select>
+
+        <button id="favFilterBtn" class="tool-btn" title="只看收藏">☆ 我的收藏</button>
+        <button id="recentFilterBtn" class="tool-btn" title="最近阅读">最近阅读</button>
+      </div>
+
+      <div class="quick-tabs" id="categoryTabs"></div>
+
+      <div class="classics-strip" id="classicsStrip">
+        <span class="quick-label">经典直达：</span>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <div id="resultsSummary">正在加载...</div>
+      <div id="activeFilterHint"></div>
+    </div>
+
+    <section id="bookGrid" class="book-grid"></section>
+
+    <div id="loadMoreWrap" class="load-more-wrap hidden">
+      <button id="loadMoreBtn" class="primary-btn">加载更多古籍</button>
+    </div>
+  </main>
+
+  <!-- Reader View -->
+  <section id="readerView" class="reader-view hidden">
+    <div class="reader-toolbar">
+      <div class="reader-left-tools">
+        <button id="backToLibraryBtn" class="tool-btn">← 返回书架</button>
+        <button id="toggleTocBtn" class="tool-btn">☰ 目录</button>
+        <div>
+          <div class="reader-book-heading" id="readerTitle">书名</div>
+          <div class="reader-book-sub" id="readerMeta">作者 · 朝代</div>
+        </div>
+      </div>
+
+      <div class="reader-right-tools">
+        <input
+          type="text"
+          id="inBookSearchInput"
+          class="book-search-input"
+          placeholder="书内全文检索（回车）..."
+        />
+        <button id="fontMinusBtn" class="tool-btn" title="缩小字号">A-</button>
+        <button id="fontPlusBtn" class="tool-btn" title="放大字号">A+</button>
+        <button id="reflowToggleBtn" class="tool-btn active" title="合并古籍文本中的断行">智能排版</button>
+        <button id="readerFavBtn" class="tool-btn">☆ 收藏</button>
+      </div>
+    </div>
+
+    <div class="reader-body">
+      <aside id="tocSidebar" class="toc-sidebar">
+        <div class="toc-header">
+          <input type="text" id="tocFilterInput" placeholder="筛选目录篇名..." autocomplete="off" />
+        </div>
+        <div id="tocList" class="toc-list"></div>
+      </aside>
+
+      <div id="readerContentPane" class="reader-content-pane">
+        <div id="searchBanner" class="search-banner hidden">
+          <span id="searchBannerText"></span>
+          <button id="clearInBookSearchBtn" class="tool-btn">清除高亮</button>
+        </div>
+        <article id="articleContainer" class="article-container">
+          <div class="loading-state">正在展开卷帙...</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
