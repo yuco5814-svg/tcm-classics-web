@@ -636,6 +636,35 @@ button {
   margin: 0 3px;
 }
 
+.chapter-text .img-placeholder {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 8px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  font-size: 0.85em;
+  text-indent: 0;
+  line-height: 1.5;
+}
+
+.chapter-text .img-badge {
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.chapter-text .img-note {
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
 .chapter-text .field-label {
   color: var(--accent);
   font-weight: 700;

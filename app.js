@@ -394,8 +394,18 @@
     return paragraphs
       .map((p) => {
         let html = escapeHtml(p);
-        // Format \x...\x classical annotations
-        html = html.replace(/\\x([^\\]+?)\\x/g, '<span class="inline-note">$1</span>');
+        // Format \r图名\p文件名.bmp\r legacy 中华医典 image markers
+        html = html.replace(
+          /\\r([^\\]*?)\\p([^\\]+?)\\r/g,
+          (_, caption, filename) => {
+            const title = caption.trim() || "原书插图";
+            return `<span class="img-placeholder"><span class="img-badge">原书插图</span><strong>${title}</strong><span class="img-note">（开源纯文本版暂缺原图：${filename.trim()}）</span></span>`;
+          }
+        );
+        // Format \x...\x classical annotations (case-insensitive \x or \X)
+        html = html.replace(/\\[xX]([^\\]+?)\\[xX]/g, '<span class="inline-note">$1</span>');
+        // Strip stray legacy markers like \r \z \e \s if any remain
+        html = html.replace(/\\[rzes]/g, "");
         // Highlight field labels at start of line
         html = html.replace(
           /^(书名：|作者：|朝代：|年份：|内容：|属性：)/,
